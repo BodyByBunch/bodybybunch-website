@@ -49,7 +49,7 @@ export function TrainingGallery() {
               The private San Antonio gym, client sessions, and everyday training behind Body By Bunch.
             </p>
           </header>
-          <div className="columns-2 gap-3 sm:gap-6 lg:columns-3">
+          <div className="gym-photo-gallery columns-2 gap-3 sm:gap-6 lg:columns-3">
             {visibleImages.map(({ src, height }, index) => (
               <Image key={src} src={src} width={1179} height={height}
                 alt={`Body By Bunch training environment ${index + 1}`}

@@ -10,9 +10,9 @@ import { ctaStyles, sectionStyles } from '@/lib/design';
 import { cn } from '@/lib/utils';
 
 const photoPositions = [
-  'col-span-7 rounded-t-[7rem] rounded-b-[2rem]',
-  'col-span-5 mt-14 rounded-[2rem]',
-  'col-span-5 -mt-8 rounded-[2rem] border-[6px] border-background',
+  'col-span-7 photo-arch',
+  'col-span-5 mt-14 photo-sweep',
+  'col-span-5 -mt-8 rounded-[50%] border-[6px] border-background',
   'col-span-7 -mt-4 ml-5 rounded-b-[5rem] rounded-t-[2rem] border-[6px] border-background',
 ];
 

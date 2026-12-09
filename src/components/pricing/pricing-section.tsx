@@ -1,11 +1,8 @@
-'use client';
-
-import { useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, Check, Minus } from 'lucide-react';
 
 import { ContactButton } from '@/components/ui/contact-button';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import { PRICING_PERIODS, PRICING_PLANS, type PricingPeriod } from '@/data/pricing';
+import { PRICING_PLANS } from '@/data/pricing';
 import { SITE_CTA_LABELS } from '@/data/site';
 import { ctaStyles, sectionStyles } from '@/lib/design';
 import { cn } from '@/lib/utils';
@@ -32,62 +29,7 @@ function FeatureRow({ feature }: { feature: PricingFeature }) {
   );
 }
 
-function PeriodSelector({
-  selectedPeriod,
-  onPeriodChange,
-}: {
-  selectedPeriod: PricingPeriod;
-  onPeriodChange: (period: PricingPeriod) => void;
-}) {
-  return (
-    <RadioGroup
-      value={selectedPeriod}
-      onValueChange={value => onPeriodChange(value as PricingPeriod)}
-      aria-label="Coaching commitment"
-      className="bg-muted/50 grid w-full max-w-xl grid-cols-3 gap-1 rounded-[1.75rem] p-1.5"
-    >
-      {PRICING_PERIODS.map(period => (
-        <div key={period.value} className="relative">
-          <RadioGroupItem
-            value={period.value}
-            id={`pricing-${period.value}`}
-            className="peer sr-only"
-          />
-          <label
-            htmlFor={`pricing-${period.value}`}
-            className={cn(
-              'peer-focus-visible:outline-action flex min-h-14 cursor-pointer flex-col items-center justify-center rounded-[1.4rem] px-2 py-3 text-center text-sm font-semibold transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 sm:min-h-16 sm:px-3',
-              selectedPeriod === period.value
-                ? 'bg-action text-action-foreground'
-                : 'text-muted-foreground hover:bg-muted hover:text-foreground'
-            )}
-          >
-            <span>{period.label}</span>
-            <span
-              className={cn(
-                'mt-1 max-w-28 text-xs leading-4 font-normal',
-                selectedPeriod === period.value
-                  ? 'text-action-foreground/80'
-                  : 'text-muted-foreground'
-              )}
-            >
-              {period.helper}
-            </span>
-          </label>
-        </div>
-      ))}
-    </RadioGroup>
-  );
-}
-
-function PricingRate({
-  plan,
-  selectedPeriod,
-}: {
-  plan: PricingPlan;
-  selectedPeriod: PricingPeriod;
-}) {
-  const commitment = PRICING_PERIODS.find(period => period.value === selectedPeriod)?.commitment;
+function CoachingOption({ plan }: { plan: PricingPlan }) {
   const includedFeatures = plan.features.filter(feature => feature.included);
   const excludedFeatures = plan.features.filter(feature => !feature.included);
 
@@ -111,25 +53,13 @@ function PricingRate({
         <p className="text-muted-foreground mt-2 max-w-sm text-sm leading-6">{plan.outcome}</p>
       </div>
       <div className="flex flex-col items-start lg:order-last lg:items-end">
-        <div aria-live="polite" aria-atomic="true">
-          <p className="sr-only">{plan.title}</p>
-          <p className="flex items-end gap-1.5">
-            <span className="text-foreground text-6xl leading-none font-semibold tracking-tight tabular-nums sm:text-7xl lg:text-6xl xl:text-7xl">
-              ${plan.prices[selectedPeriod]}
-            </span>
-            <span className="text-muted-foreground pb-1 text-sm">/month</span>
-          </p>
-          <p className="text-muted-foreground mt-3 text-xs font-medium lg:text-right">
-            {commitment} commitment
-          </p>
-        </div>
         <ContactButton
           className={cn(
             'mt-4 min-h-12 sm:mt-6 w-full rounded-full px-5 sm:w-auto lg:w-full',
             plan.featured ? ctaStyles.primary : ctaStyles.outline
           )}
         >
-          {SITE_CTA_LABELS.callback}
+          Ask about pricing
           <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
         </ContactButton>
       </div>
@@ -156,7 +86,6 @@ function PricingRate({
 
 export function PricingSection({ standalone = false }: { standalone?: boolean }) {
   const Heading = standalone ? 'h1' : 'h2';
-  const [selectedPeriod, setSelectedPeriod] = useState<PricingPeriod>('6months');
 
   return (
     <section id="pricing" className={cn(sectionStyles.default, 'max-sm:pt-8 lg:pt-12')}>
@@ -164,25 +93,28 @@ export function PricingSection({ standalone = false }: { standalone?: boolean })
         <div className="mx-auto mb-5 grid max-w-6xl gap-4 sm:mb-6 md:grid-cols-[1.15fr_1fr] md:items-end">
           <div>
             <Heading className="text-foreground max-w-2xl text-5xl leading-[0.95] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-              Coaching plans and prices
+              Coaching options
             </Heading>
           </div>
           <p className="text-muted-foreground max-w-md text-base leading-7 sm:text-lg md:justify-self-end">
-            Compare monthly rates for training, nutrition, or both. Lane tailors your plan after
-            intake.
+            Pricing depends on your program and the support you need. Talk with a Body By Bunch
+            trainer about your goals and pricing.
           </p>
         </div>
 
-        <div className="mx-auto mb-5 max-w-6xl">
-          <div className="space-y-4">
-            <h3 className="text-foreground text-base font-semibold">Commitment length</h3>
-            <PeriodSelector selectedPeriod={selectedPeriod} onPeriodChange={setSelectedPeriod} />
-          </div>
-        </div>
-
         <div className="mx-auto max-w-6xl">
+          <article className="flex flex-wrap items-center justify-between gap-5 border-y border-action/50 py-7">
+            <div>
+              <h3 className="text-3xl font-semibold tracking-tight">Race preparation</h3>
+              <p className="mt-2 max-w-xl leading-7 text-muted-foreground">
+                Training for a marathon, Spartan race, or HYROX? Work with Lane to prepare for your event.
+              </p>
+              <Link href="/about/#race-training" className="mt-2 inline-block underline underline-offset-4">Explore race training</Link>
+            </div>
+            <ContactButton className={cn('min-h-12 rounded-full px-6', ctaStyles.primary)}>Ask about race coaching</ContactButton>
+          </article>
           {PRICING_PLANS.map(plan => (
-            <PricingRate key={plan.id} plan={plan} selectedPeriod={selectedPeriod} />
+            <CoachingOption key={plan.id} plan={plan} />
           ))}
         </div>
 

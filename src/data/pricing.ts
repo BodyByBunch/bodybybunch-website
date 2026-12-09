@@ -1,11 +1,3 @@
-export type PricingPeriod = '1year' | '6months' | '3months';
-
-export const PRICING_PERIODS: Array<{ value: PricingPeriod; label: string; commitment: string; helper: string }> = [
-  { value: '1year', label: '1 Year', commitment: '1-year', helper: 'Best monthly rate' },
-  { value: '6months', label: '6 Months', commitment: '6-month', helper: 'Balanced commitment' },
-  { value: '3months', label: '3 Months', commitment: '3-month', helper: 'Fastest start' },
-];
-
 export const PRICING_PLANS = [
   {
     id: 'workout',
@@ -15,11 +7,6 @@ export const PRICING_PLANS = [
     bestFor: 'Lifters who already have nutrition handled.',
     outcome: 'A structured program with form feedback and progressive overload.',
     featured: false,
-    prices: {
-      '1year': 50,
-      '6months': 75,
-      '3months': 100,
-    },
     features: [
       { label: 'Form Corrections & Cues', included: true },
       { label: 'Progressive Overloading', included: true },
@@ -36,11 +23,6 @@ export const PRICING_PLANS = [
     bestFor: 'Clients who want training, nutrition, and accountability in one system.',
     outcome: 'The highest-touch option for total body composition change.',
     featured: true,
-    prices: {
-      '1year': 125,
-      '6months': 150,
-      '3months': 175,
-    },
     features: [
       { label: 'Complete Cardio, Nutrition & Workout Programs', included: true },
       { label: 'Coaching, Education & Zoom Meetings', included: true },
@@ -59,11 +41,6 @@ export const PRICING_PLANS = [
     bestFor: 'People who train already but need food structure and check-ins.',
     outcome: 'Clear macro guidance, habit coaching, and weekly adjustment.',
     featured: false,
-    prices: {
-      '1year': 50,
-      '6months': 75,
-      '3months': 100,
-    },
     features: [
       { label: 'Daily Nutritional Coaching', included: true },
       { label: 'Macro Manipulation Guidance', included: true },

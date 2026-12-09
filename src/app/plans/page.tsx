@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { PricingSection } from '@/components/pricing/pricing-section';
 
-const title = 'Coaching Plans and Prices';
-const description = 'Compare monthly rates and commitment lengths for training, nutrition, and combined coaching with Lane Bunch.';
+const title = 'Coaching Options';
+const description = 'Explore training, nutrition, and combined coaching. Contact a Body By Bunch trainer for pricing based on your goals and program.';
 
 export const metadata: Metadata = {
   title,

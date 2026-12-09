@@ -28,7 +28,6 @@ export function StructuredData() {
           "Sa 08:00-18:00",
           "Su 10:00-16:00"
         ],
-        "priceRange": "$$",
         "image": "https://bodybybunch.com/og-image.jpg",
         "founder": {
           "@type": "Person",

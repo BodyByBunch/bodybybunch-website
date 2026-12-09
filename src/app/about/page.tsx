@@ -1,6 +1,7 @@
 
 import type { Metadata } from 'next';
 import { AboutHero, AboutStory, AboutCredentials } from '@/components/about';
+import { RaceTraining } from '@/components/about/race-training';
 import { TrainingGallery } from '@/components/about/training-gallery';
 
 export const metadata: Metadata = {
@@ -40,9 +41,10 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen">
         <AboutHero />
-        <AboutStory />
+        <RaceTraining />
+        <div className="about-track-story"><AboutStory /></div>
         <AboutCredentials />
-        <TrainingGallery />
+        <div className="about-track-gallery"><TrainingGallery /></div>
     </div>
   );
 } 

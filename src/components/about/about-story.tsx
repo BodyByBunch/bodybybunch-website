@@ -14,7 +14,7 @@ export function AboutStory() {
       <div className="mt-12 grid items-start gap-y-14 md:grid-cols-[1.08fr_.92fr] md:gap-x-[12%]">
         {ABOUT_STORY_ROWS.map((row) => (
           <article key={row.title} className="odd:mr-6 even:ml-6 md:odd:mr-0 md:even:ml-0 md:even:pt-28">
-            <div className={row.align === 'left' ? 'relative aspect-[5/4]' : 'relative ml-auto aspect-[4/5] w-[85%]'}>
+            <div className={row.align === 'left' ? 'photo-sweep relative aspect-[5/4]' : 'photo-arch relative ml-auto aspect-[4/5] w-[85%]'}>
               <Image src={row.image} alt={row.alt} fill sizes="(min-width: 768px) 40vw, 90vw" className="object-cover object-[50%_38%]" />
             </div>
             <h3 className="mt-6 max-w-md text-3xl font-semibold leading-none tracking-tight sm:text-4xl">{row.title}</h3>

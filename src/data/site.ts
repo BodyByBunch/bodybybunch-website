@@ -14,7 +14,7 @@ export const SITE_CTA_LABELS = {
 export const SITE_NAV_ITEMS = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
-  { href: '#pricing', label: 'Plans + Pricing' },
+  { href: '#pricing', label: 'Coaching Options' },
   { href: '/testimonials', label: 'Client Testimonials' },
 ] as const;
 

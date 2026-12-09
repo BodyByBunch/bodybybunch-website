@@ -286,3 +286,38 @@
   height: auto;
   max-width: min(100%, 300px);
 }
+
+.track-portrait {
+  overflow: hidden;
+  border-radius: 50% 50% 47% 47% / 34% 34% 28% 28%;
+  box-shadow: 5px 4px 0 #28cde7;
+}
+
+.photo-arch,
+.gym-photo-gallery img:nth-child(3n + 1) {
+  overflow: hidden;
+  border-radius: 50% 50% 0 0 / 26% 26% 0 0;
+}
+
+.photo-sweep,
+.gym-photo-gallery img:nth-child(3n + 2) {
+  overflow: hidden;
+  border-radius: 0 30% 0 30% / 0 44% 0 44%;
+}
+
+.gym-photo-gallery img:nth-child(3n) {
+  clip-path: polygon(9% 0, 100% 0, 100% 90%, 91% 100%, 0 100%, 0 10%);
+}
+
+.about-track-story article > :is(.photo-sweep, .photo-arch) {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  border-radius: 0;
+  clip-path: polygon(8% 0, 100% 0, 100% 88%, 92% 100%, 0 100%, 0 12%);
+}
+.about-track-story article:nth-child(even) > .photo-arch { aspect-ratio: 1; }
+.about-track-story article:first-child img { object-position: 50% 28%; }
+.about-track-gallery .gym-photo-gallery img:nth-child(n) {
+  border-radius: 0;
+  clip-path: polygon(6% 0, 100% 0, 100% 94%, 94% 100%, 0 100%, 0 6%);
+}
