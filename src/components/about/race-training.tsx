@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ContactButton } from '@/components/ui/contact-button';
 
 const events = [
@@ -5,6 +6,26 @@ const events = [
   ['Spartan', 'You might come off a hill and go straight into a carry or a climb. Trail running, grip strength, and time on obstacles prepare you for that switch.'],
   ['HYROX', 'Each of the eight 1 km runs leads into a workout station. Part of the challenge is finding your running rhythm again after a sled push or a set of burpee broad jumps.'],
 ] as const;
+
+const racePhotos = [
+  ['spartan-rings', 'Lane reaching for a ring on a Spartan obstacle course'],
+  ['road-run', 'Lane running on a neighborhood street'],
+  ['hyrox-finish', 'Lane at the HYROX finish board'],
+  ['running-medal', 'Lane holding his finisher medal after a road race'],
+  ['hyrox-pair', 'Lane and another racer at the HYROX finish board'],
+  ['gym-training', 'Lane at a squat rack during training'],
+  ['finish-medal', 'Lane with a medal in front of a race backdrop'],
+] as const;
+
+function RacePhoto({ photo }: { photo: (typeof racePhotos)[number] }) {
+  return (
+    <div className="relative aspect-[4/5] overflow-hidden [clip-path:polygon(9%_0,100%_0,100%_91%,91%_100%,0_100%,0_9%)]">
+      <Image src={`/images/racing/${photo[0]}.jpg`} alt={photo[1]} fill
+        sizes="(min-width: 1024px) 340px, (min-width: 640px) 32vw, 85vw"
+        className={photo[0] === 'hyrox-pair' ? 'object-contain' : 'object-cover'} />
+    </div>
+  );
+}
 
 export function RaceTraining() {
   return (
@@ -27,6 +48,17 @@ export function RaceTraining() {
             </div>
           ))}
         </dl>
+        <div className="md:col-span-2">
+          <div className="grid gap-4 sm:grid-cols-3">
+            {racePhotos.slice(0, 3).map(photo => <RacePhoto key={photo[0]} photo={photo} />)}
+          </div>
+          <details className="mt-5">
+            <summary className="w-fit cursor-pointer py-2 underline underline-offset-4">More race and training photos</summary>
+            <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-4">
+              {racePhotos.slice(3).map(photo => <RacePhoto key={photo[0]} photo={photo} />)}
+            </div>
+          </details>
+        </div>
       </div>
     </section>
   );

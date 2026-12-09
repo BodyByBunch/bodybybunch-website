@@ -1,3 +1,5 @@
+export const SHOP_URL = 'https://body-by-bunch-shop.fourthwall.com/';
+
 export const SITE_CONTACT = {
   phoneDisplay: '(512) 818-4281',
   phoneHref: 'tel:+15128184281',
@@ -16,6 +18,7 @@ export const SITE_NAV_ITEMS = [
   { href: '/about', label: 'About' },
   { href: '#pricing', label: 'Coaching Options' },
   { href: '/testimonials', label: 'Client Testimonials' },
+  { href: SHOP_URL, label: 'Merch' },
 ] as const;
 
 export const SITE_SOCIAL_LINKS = [
@@ -37,6 +40,7 @@ export const FOOTER_LINK_GROUPS = [
   {
     title: 'About',
     links: [
+      { label: 'Merch store', href: SHOP_URL },
       { label: 'About Lane', href: '/about' },
       { label: 'Success Stories', href: '/testimonials' },
       { label: 'Training Philosophy', href: '/about' },

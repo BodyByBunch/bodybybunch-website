@@ -42,4 +42,9 @@ next-env.d.ts
 *.swo
 
 # OS
-Thumbs.db 
+Thumbs.db
+
+# Local design studies, handoffs and original photo intake
+/cook/
+/context/
+/src/app/about/photo-prototype/
