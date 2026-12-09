@@ -1,89 +1,89 @@
 'use client';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { ContactButton } from '@/components/ui/contact-button';
 import { Button } from '@/components/ui/button';
 import { SITE_CTA_LABELS } from '@/data/site';
 import { WHY_POINTS } from '@/data/marketing';
-import { ctaStyles, headingStyles, mediaStyles, sectionStyles } from '@/lib/design';
+import { ctaStyles, sectionStyles } from '@/lib/design';
 import { cn } from '@/lib/utils';
-import Link from 'next/link';
 
-type WhyPoint = (typeof WHY_POINTS)[number];
-
-function WhyRow({ point }: { point: WhyPoint }) {
-  const reverse = point.align === 'right';
-
-  return (
-    <div className={cn('flex flex-col items-center gap-12', reverse ? 'md:flex-row-reverse' : 'md:flex-row')}>
-      <div className="flex-shrink-0">
-        <div className={cn('w-64 h-64 rounded-xl flex items-center justify-center relative overflow-hidden', mediaStyles.placeholder)}>
-          <Image
-            src={point.image}
-            alt={point.alt}
-            fill
-            sizes="256px"
-            className="object-cover"
-          />
-          <div className={cn('absolute inset-0 rounded-xl', mediaStyles.overlay)} />
-        </div>
-      </div>
-      <div className={cn('text-center flex-1 max-w-lg', reverse ? 'md:text-right' : 'md:text-left')}>
-        {!reverse ? <div className="w-8 h-1 bg-proof mb-3 mx-auto md:mx-0" /> : null}
-        <h3 className="text-2xl font-bold text-foreground mb-4">{point.title}</h3>
-        <p className="text-lg text-muted-foreground leading-relaxed">{point.description}</p>
-      </div>
-    </div>
-  );
-}
+const photoPositions = [
+  'col-span-7 rounded-t-[7rem] rounded-b-[2rem]',
+  'col-span-5 mt-14 rounded-[2rem]',
+  'col-span-5 -mt-8 rounded-[2rem] border-[6px] border-background',
+  'col-span-7 -mt-4 ml-5 rounded-b-[5rem] rounded-t-[2rem] border-[6px] border-background',
+];
 
 export function WhySection() {
   return (
     <section id="why" className={sectionStyles.default}>
-      <div className="container mx-auto px-4">
-        {/* Section heading */}
-        <div className="text-center mb-16">
-          <div className="space-y-2 mb-6">
-            <div className={headingStyles.rule}></div>
-            <h2 className="text-4xl font-bold text-foreground mb-4">
-              Why Choose Body By Bunch?
+      <div className="container mx-auto px-5 sm:px-8">
+        <div className="mx-auto max-w-6xl">
+          <div className="mb-12 max-w-3xl sm:mb-16">
+            <h2 className="text-foreground text-5xl leading-[0.98] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+              Your life. Your goals. Your kind of coaching.
             </h2>
-            <div className={headingStyles.rule}></div>
+            <p className="text-muted-foreground mt-6 max-w-xl text-base leading-7 sm:text-lg">
+              Every fitness journey is unique. Here&apos;s why clients choose our personalized
+              approach over generic programs and restrictive meal plans.
+            </p>
           </div>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Every fitness journey is unique. Here&apos;s why clients choose our
-            personalized approach over generic programs and restrictive meal
-            plans.
-          </p>
-        </div>
 
-        <div className="max-w-5xl mx-auto space-y-16">
-          {WHY_POINTS.map((point) => (
-            <WhyRow key={point.title} point={point} />
-          ))}
-        </div>
-
-        {/* Call to Action */}
-        <div className="text-center mt-16">
-          <p className="text-xl text-muted-foreground mb-6">
-            Ready to experience a truly personalized approach to fitness?
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <ContactButton
-              size="default"
-              className={ctaStyles.primary}
+          <div className="grid items-start gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
+            <div
+              className="grid grid-cols-12 items-start gap-3 pr-2 sm:gap-4 lg:sticky lg:top-28"
+              aria-label="Training and everyday coaching with Lane"
             >
-              {SITE_CTA_LABELS.callback}
-            </ContactButton>
-            <Link href="#services">
+              {WHY_POINTS.map((point, index) => (
+                <div
+                  key={point.image}
+                  className={cn(
+                    'bg-muted relative aspect-[3/4] overflow-hidden',
+                    photoPositions[index]
+                  )}
+                >
+                  <Image
+                    src={point.image}
+                    alt={point.alt}
+                    fill
+                    sizes="(min-width: 1024px) 26vw, 60vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+            <div className="space-y-9 sm:space-y-11 lg:pt-10">
+              {WHY_POINTS.map(point => (
+                <article key={point.title} className="max-w-lg">
+                  <h3 className="text-foreground text-2xl leading-tight font-semibold tracking-tight sm:text-3xl">
+                    {point.title}
+                  </h3>
+                  <p className="text-muted-foreground mt-3 text-sm leading-7 sm:text-base">
+                    {point.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-12 flex flex-col gap-6 lg:mt-16 lg:flex-row lg:items-center lg:justify-between">
+            <p className="text-muted-foreground max-w-md text-lg leading-7">
+              Ready to experience a truly personalized approach to fitness?
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <ContactButton className={cn('min-h-12 rounded-full px-6', ctaStyles.primary)}>
+                {SITE_CTA_LABELS.callback}
+              </ContactButton>
               <Button
                 variant="outline"
-                size="default"
-                className={ctaStyles.outline}
+                className={cn('min-h-12 rounded-full px-6', ctaStyles.outline)}
+                asChild
               >
-                Learn More About Services
+                <Link href="#services">Explore services</Link>
               </Button>
-            </Link>
+            </div>
           </div>
         </div>
       </div>

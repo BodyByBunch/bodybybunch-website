@@ -1,20 +1,12 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
-import { ArrowRight, Quote, Star, X } from 'lucide-react';
+import { ClientPrint } from '@/components/testimonials/client-print';
+import { ArrowRight, Star, X } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { featuredTestimonials, type FeaturedTestimonial } from '@/data/testimonials';
-import { ctaStyles, headingStyles, sectionStyles } from '@/lib/design';
 import { cn } from '@/lib/utils';
-
-const proofStats = [
-  { value: '5', label: 'detailed client stories' },
-  { value: '21', label: 'transformation photos' },
-  { value: 'Online + local', label: 'coaching formats' },
-] as const;
 
 function StoryCard({
   testimonial,
@@ -28,70 +20,22 @@ function StoryCard({
   const featured = index === 0;
 
   return (
-    <article
-      className={cn(
-        'group overflow-hidden rounded-lg border bg-surface-raised text-foreground shadow-sm transition-[border-color,transform,box-shadow] hover:-translate-y-0.5 hover:shadow-xl',
-        featured ? 'border-action/50 lg:col-span-2' : 'border-border hover:border-action/40'
-      )}
-    >
-      <div className={cn('grid h-full', featured && 'lg:grid-cols-[0.92fr_1.08fr]')}>
-        <div
-          className={cn(
-            'relative bg-section-strong',
-            featured ? 'min-h-[340px] lg:min-h-full' : 'min-h-[260px]'
-          )}
-        >
-          <Image
-            src={testimonial.image}
-            alt={`${testimonial.name} client result`}
-            fill
-            sizes={featured ? '(max-width: 1024px) 100vw, 40vw' : '(max-width: 1024px) 100vw, 33vw'}
-            className="object-contain"
-          />
-          <div className="absolute inset-0 bg-media-overlay/10" />
-          <Badge className="absolute left-4 top-4 bg-section-strong/85 text-section-strong-foreground backdrop-blur">
-            {testimonial.achievement}
-          </Badge>
-        </div>
-
-        <div className="flex flex-col p-5 sm:p-6 lg:p-7">
-          <div className="mb-5 flex h-10 w-10 items-center justify-center rounded-lg bg-action/10 text-action">
-            <Quote className="h-5 w-5" />
-          </div>
-
-          <blockquote className={cn('font-bold leading-tight text-foreground', featured ? 'text-2xl sm:text-3xl' : 'text-xl')}>
-            &ldquo;{testimonial.quote}&rdquo;
-          </blockquote>
-
-          <div className="mt-5 space-y-2">
-            <div className="text-lg font-bold text-foreground">{testimonial.name}</div>
-            <p className="text-sm leading-6 text-muted-foreground">
-              {testimonial.program}
-              {testimonial.timeFrame ? ` / ${testimonial.timeFrame}` : ''}
-            </p>
-            <div className="flex items-center gap-2">
-              <div className="flex">
-                {[...Array(testimonial.rating)].map((_, ratingIndex) => (
-                  <Star key={ratingIndex} className="h-4 w-4 fill-proof text-proof" />
-                ))}
-              </div>
-              <span className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                Verified review
-              </span>
-            </div>
-          </div>
-
-          <div className="mt-auto pt-6">
-            <Button
-              type="button"
-              variant="outline"
-              className={cn('w-full justify-between', ctaStyles.outline)}
-              onClick={() => onRead(testimonial)}
-            >
-              Read Full Story
-              <ArrowRight className="h-4 w-4" />
-            </Button>
-          </div>
+    <article className={cn('min-w-0', featured ? 'grid items-center gap-0 md:col-span-2 md:grid-cols-[.85fr_1.15fr] md:gap-14' : index % 2 === 0 && 'md:pt-24')}>
+      <div className={featured ? 'order-1 mx-auto mt-6 min-w-0 max-w-full md:order-none md:mt-0' : 'ml-4 sm:ml-8'}>
+        <ClientPrint src={testimonial.image} alt={`${testimonial.name} progress photos`} priority={featured} />
+      </div>
+      <div className={featured ? 'contents md:block md:pb-6' : 'mt-8 max-w-lg'}>
+        <p className="text-sm font-medium text-muted-foreground">{testimonial.name}</p>
+        <h2 className={cn('mt-2 font-semibold leading-[.96] tracking-tight', featured ? 'text-5xl sm:text-6xl lg:text-7xl' : 'text-4xl sm:text-5xl')}>{testimonial.achievement}</h2>
+        <blockquote className="order-2 mt-5 max-w-xl font-serif text-xl italic leading-snug sm:text-2xl">“{testimonial.quote}”</blockquote>
+        {!featured && <p className="order-3 mt-4 text-sm text-muted-foreground">{testimonial.program}{testimonial.timeFrame && ` · ${testimonial.timeFrame}`}</p>}
+        <div className="mt-5 flex flex-wrap items-center gap-5">
+          <Button type="button" variant={featured ? "default" : "link"} className={cn("min-h-11", !featured && "px-0")} onClick={() => onRead(testimonial)}>
+            Read full story <ArrowRight size={16} />
+          </Button>
+          <span className="flex gap-0.5 text-action" role="img" aria-label={`${testimonial.rating} out of 5 stars`}>
+            {Array.from({ length: testimonial.rating }, (_, i) => <Star key={i} size={14} className="fill-current" />)}
+          </span>
         </div>
       </div>
     </article>
@@ -137,10 +81,10 @@ function StoryModal({
       >
         <div className="flex items-center justify-between border-b border-border px-5 py-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-proof">
+            <p className="text-xs font-semibold text-proof">
               Full client story
             </p>
-            <h2 id="testimonial-story-title" className="mt-1 text-xl font-bold text-foreground">
+            <h2 id="testimonial-story-title" className="mt-1 text-xl font-semibold text-foreground">
               {testimonial.name}
             </h2>
           </div>
@@ -150,24 +94,18 @@ function StoryModal({
         </div>
 
         <div className="grid max-h-[calc(92vh-73px)] overflow-y-auto lg:grid-cols-[0.85fr_1.15fr]">
-          <div className="relative min-h-[320px] bg-section-strong lg:min-h-full">
-            <Image
-              src={testimonial.image}
-              alt={`${testimonial.name} client result`}
-              fill
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-contain"
-            />
+          <div className="flex items-center justify-center bg-muted/50 p-5">
+            <ClientPrint src={testimonial.image} alt={`${testimonial.name} client result`} />
           </div>
 
           <div className="p-5 sm:p-7 lg:p-8">
-            <Badge className="mb-5 bg-action text-action-foreground">
+            <p className="mb-5 text-lg font-semibold text-action">
               {testimonial.achievement}
-            </Badge>
-            <blockquote className="text-2xl font-bold leading-tight text-foreground">
+            </p>
+            <blockquote className="text-2xl font-semibold leading-tight text-foreground">
               &ldquo;{testimonial.quote}&rdquo;
             </blockquote>
-            <p className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+            <p className="mt-4 text-sm font-semibold text-muted-foreground">
               {testimonial.program}
               {testimonial.timeFrame ? ` / ${testimonial.timeFrame}` : ''}
             </p>
@@ -187,33 +125,15 @@ export function TestimonialsHero() {
   const [selectedStory, setSelectedStory] = useState<FeaturedTestimonial | null>(null);
 
   return (
-    <section className={sectionStyles.default}>
-      <div className="container mx-auto px-4">
-        <div className="mx-auto mb-12 max-w-4xl text-center">
-          <div className="space-y-2 mb-5">
-            <div className={headingStyles.rule} />
-            <h1 className="text-4xl font-bold leading-tight text-foreground lg:text-5xl">
-              Client Success Stories
-            </h1>
-            <div className={headingStyles.rule} />
-          </div>
-          <p className="text-lg leading-8 text-muted-foreground">
-            Real transformations, full client context, and photo proof from people who used Body By Bunch coaching to build lasting habits.
+    <section className="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:py-20">
+      <div>
+        <header className="mb-8 flex flex-wrap items-end justify-between gap-5 lg:mb-16">
+          <h1 className="text-[clamp(4rem,9vw,8.5rem)] font-bold leading-[.86] tracking-[-.06em]">Client stories</h1>
+          <p className="max-w-sm text-lg leading-7 text-muted-foreground">
+            In the gym and online, clients share their training milestones in their own words.
           </p>
-        </div>
-
-        <div className="mx-auto mb-10 grid max-w-5xl grid-cols-1 gap-3 border-y border-border py-4 sm:grid-cols-3">
-          {proofStats.map((stat) => (
-            <div key={stat.value} className="text-center">
-              <div className="text-2xl font-bold text-action">{stat.value}</div>
-              <div className="mt-1 text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mx-auto grid max-w-6xl gap-5 lg:grid-cols-3">
+        </header>
+        <div className="mx-auto grid max-w-6xl items-start gap-y-16 md:grid-cols-2 md:gap-x-[12%] lg:gap-y-24">
           {featuredTestimonials.map((testimonial, index) => (
             <StoryCard
               key={testimonial.id}

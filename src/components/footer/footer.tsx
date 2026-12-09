@@ -2,7 +2,6 @@ import { MapPin, Phone } from 'lucide-react';
 import { FooterLogo } from '@/components/ui/logo';
 import { ContactButton, SocialIcons } from '@/components/ui';
 import {
-  FOOTER_LEGAL_LINKS,
   FOOTER_LINK_GROUPS,
   SITE_CONTACT,
   SITE_CTA_LABELS,
@@ -27,7 +26,7 @@ export function Footer() {
                 <h3 className="text-2xl font-bold text-foreground">Body By Bunch</h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   ISSA Certified Personal Trainer & PN1 Nutritionist. 
-                  Transform your life with personalized fitness and nutrition coaching.
+                  Personal training in San Antonio and online.
                 </p>
               </div>
               
@@ -36,7 +35,7 @@ export function Footer() {
                 <div className="flex items-center justify-center sm:justify-start text-proof">
                   <Phone className="mr-2 h-4 w-4" />
                   <a href={SITE_CONTACT.phoneHref} className="text-sm font-medium hover:text-action transition-colors">
-                    {SITE_CONTACT.phoneDisplay}
+                    Call Lane · {SITE_CONTACT.phoneDisplay}
                   </a>
                 </div>
                 <div className="flex items-center justify-center sm:justify-start text-muted-foreground">
@@ -69,7 +68,7 @@ export function Footer() {
 
             {/* Get Started */}
             <div className="text-center sm:text-left">
-              <h3 className="text-sm font-semibold text-foreground">Get Started</h3>
+              <h3 className="text-sm font-semibold text-foreground">Coaching enquiries</h3>
               <div className="mt-6 space-y-4">
                 <ContactButton
                   variant="default"
@@ -92,17 +91,6 @@ export function Footer() {
               <p className="text-xs leading-5 text-muted-foreground">
                 &copy; {new Date().getFullYear()} Lane Bunch | Body By Bunch. All rights reserved.
               </p>
-              <div className="flex space-x-6">
-                {FOOTER_LEGAL_LINKS.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="text-xs text-muted-foreground hover:text-action transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
             </div>
           </div>
         </div>

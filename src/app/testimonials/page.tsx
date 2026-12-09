@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: '/og-testimonials.jpg',
         width: 1200,
         height: 630,
-        alt: 'Client Transformation Results',
+        alt: 'Training at the Body By Bunch gym',
       },
     ],
   },
@@ -41,11 +41,9 @@ export const metadata: Metadata = {
 export default function TestimonialsPage() {
   return (
     <div className="min-h-screen">
-      <main>
         <TestimonialsHero />
         <TransformationsGrid />
         <CTASection />
-      </main>
     </div>
   );
 }

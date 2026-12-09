@@ -1,48 +1,23 @@
-'use client';
-
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { ArrowUpRight } from 'lucide-react';
 import { ContactButton } from '@/components/ui/contact-button';
 import { SITE_CTA_LABELS } from '@/data/site';
-import { ctaStyles, headingStyles, sectionStyles } from '@/lib/design';
-import { cn } from '@/lib/utils';
-import { ArrowRight } from 'lucide-react';
 
 export function CTASection() {
   return (
-    <section className={sectionStyles.strong}>
-      <div className="container mx-auto px-4 text-center">
+    <section className="border-y border-border bg-background">
+      <div className="mx-auto grid max-w-7xl gap-6 px-5 py-14 sm:px-10 md:grid-cols-2 md:items-end md:gap-12 md:py-20">
+        <h2 className="max-w-xl text-5xl font-semibold leading-none sm:text-7xl">Talk to Lane<br />about coaching</h2>
         <div>
-          <div className={cn(headingStyles.rule, 'mb-4')}></div>
-          <h2 className="text-4xl font-bold mb-6">
-            Ready to Start Your Transformation?
-          </h2>
-          <p className="text-xl mb-8 max-w-2xl mx-auto text-section-strong-foreground/75">
-            Join hundreds of clients who have transformed their lives with Body By Bunch. 
-            Your success story could be next!
+          <p className="max-w-md text-lg leading-7 text-muted-foreground">
+            Tell me where you train, what you want to work on, and where you could use more support.
           </p>
-        </div>
-        
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <ContactButton
-            size="default"
-            className={cn('px-8 py-4 border-0', ctaStyles.primary)}
-          >
-            {SITE_CTA_LABELS.callback}
-          </ContactButton>
-          <Button
-            variant="outline"
-            size="default"
-            className={cn('px-8 py-4', ctaStyles.proof)}
-            asChild
-          >
-            <Link href="/#pricing">
-              View Programs
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
+          <div className="mt-6 flex flex-wrap items-center gap-6">
+            <ContactButton className="min-h-11 px-5">{SITE_CTA_LABELS.callback}<ArrowUpRight size={16} /></ContactButton>
+            <Link href="/#pricing" className="text-sm font-medium underline underline-offset-4">Compare plans</Link>
+          </div>
         </div>
       </div>
     </section>
   );
-} 
+}

@@ -50,7 +50,7 @@ export function ProfileImage() {
   return (
     <ImageExample
       src="/images/team/lane-profile.jpg"
-      alt="Lane Bunch - NASM Certified Personal Trainer"
+      alt="Lane Bunch - ISSA Certified Personal Trainer"
       width={400}
       height={400}
       className="w-32 h-32 rounded-full"

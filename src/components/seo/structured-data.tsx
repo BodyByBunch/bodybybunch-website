@@ -1,3 +1,5 @@
+import { SITE_CONTACT } from '@/data/site';
+
 export function StructuredData() {
   const businessData = {
     "@context": "https://schema.org",
@@ -7,10 +9,9 @@ export function StructuredData() {
         "@id": "https://bodybybunch.com/#business",
         "name": "Body By Bunch",
         "alternateName": "Body By Bunch Personal Training",
-        "description": "NASM Certified Personal Trainer and Nutrition Coach specializing in body transformations, weight loss, and fitness coaching in San Antonio, TX.",
+        "description": "ISSA Certified Personal Trainer and Nutrition Coach specializing in body transformations, weight loss, and fitness coaching in San Antonio, TX.",
         "url": "https://bodybybunch.com",
-        "telephone": "+1-XXX-XXX-XXXX", // Replace with actual phone number
-        "email": "info@bodybybunch.com", // Replace with actual email
+        "telephone": SITE_CONTACT.phoneHref.slice(4),
         "address": {
           "@type": "PostalAddress",
           "addressLocality": "San Antonio",
@@ -32,8 +33,8 @@ export function StructuredData() {
         "founder": {
           "@type": "Person",
           "name": "Lane Bunch",
-          "jobTitle": "NASM Certified Personal Trainer & Nutrition Coach",
-          "image": "https://bodybybunch.com/images/team/lane-bunch-headshot.jpg",
+          "jobTitle": "ISSA Certified Personal Trainer & Nutrition Coach",
+          "image": "https://bodybybunch.com/images/about/about_img.jpeg",
           "sameAs": [
             "https://www.instagram.com/bodybybunch",
             "https://www.facebook.com/bodybybunch"
@@ -83,10 +84,10 @@ export function StructuredData() {
         "@type": "Person",
         "@id": "https://bodybybunch.com/#person",
         "name": "Lane Bunch",
-        "jobTitle": "NASM Certified Personal Trainer & Nutrition Coach",
-        "description": "NASM Certified Personal Trainer and Nutrition Coach helping clients achieve body transformations through personalized fitness and nutrition programs.",
+        "jobTitle": "ISSA Certified Personal Trainer & Nutrition Coach",
+        "description": "ISSA Certified Personal Trainer and Nutrition Coach helping clients achieve body transformations through personalized fitness and nutrition programs.",
         "url": "https://bodybybunch.com/about",
-        "image": "https://bodybybunch.com/images/team/lane-bunch-headshot.jpg",
+        "image": "https://bodybybunch.com/images/about/about_img.jpeg",
         "knowsAbout": [
           "Personal Training",
           "Nutrition Coaching",
@@ -98,7 +99,7 @@ export function StructuredData() {
         "hasCredential": [
           {
             "@type": "EducationalOccupationalCredential",
-            "name": "NASM Certified Personal Trainer",
+            "name": "ISSA Certified Personal Trainer",
             "credentialCategory": "Professional Certification"
           }
         ],
@@ -118,17 +119,7 @@ export function StructuredData() {
         "description": "Personal Training and Fitness Coaching with Lane Bunch in San Antonio, TX",
         "publisher": {
           "@id": "https://bodybybunch.com/#business"
-        },
-        "potentialAction": [
-          {
-            "@type": "SearchAction",
-            "target": {
-              "@type": "EntryPoint",
-              "urlTemplate": "https://bodybybunch.com/search?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-          }
-        ]
+        }
       }
     ]
   };

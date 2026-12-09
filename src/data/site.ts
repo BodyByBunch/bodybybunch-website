@@ -6,9 +6,9 @@ export const SITE_CONTACT = {
 } as const;
 
 export const SITE_CTA_LABELS = {
-  callback: 'Get Started Now',
-  consultation: 'Get Started Now',
-  getStarted: 'Get Started Now',
+  callback: 'Open coaching form',
+  consultation: 'Open coaching form',
+  getStarted: 'Open coaching form',
 } as const;
 
 export const SITE_NAV_ITEMS = [
@@ -45,35 +45,22 @@ export const FOOTER_LINK_GROUPS = [
   },
 ] as const;
 
-export const FOOTER_LEGAL_LINKS = [
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms of Service', href: '/terms' },
+export const HERO_IMAGES = [
+  '/images/hero/sliderbg-bodybybunch.png',
+  '/images/training/IMG_0483.jpeg',
+  '/images/training/IMG_0477.jpeg',
+  '/images/training/IMG_0570.jpeg',
+  '/images/hero/sliderbg-2-bodybybunch.jpg',
+  '/images/training/IMG_0577.jpeg',
+  '/images/training/IMG_0561.jpeg',
+  '/images/training/IMG_0572.jpeg',
+  '/images/training/IMG_0565.jpeg',
+  '/images/training/IMG_0575.jpeg',
 ] as const;
 
-export const HERO_IMAGES = {
-  light: [
-    '/images/hero/sliderbg-2-bodybybunch.jpg',
-    '/images/training/IMG_0577.jpeg',
-    '/images/training/IMG_0570.jpeg',
-    '/images/training/IMG_0561.jpeg',
-    '/images/training/IMG_0572.jpeg',
-    '/images/training/IMG_0565.jpeg',
-    '/images/training/IMG_0575.jpeg',
-  ],
-  dark: [
-    '/images/hero/sliderbg-2-bodybybunch.jpg',
-    '/images/training/IMG_0561.jpeg',
-    '/images/training/IMG_0577.jpeg',
-    '/images/training/IMG_0570.jpeg',
-    '/images/training/IMG_0572.jpeg',
-    '/images/training/IMG_0565.jpeg',
-    '/images/training/IMG_0575.jpeg',
-  ],
-} as const;
-
 export const ABOUT_HERO_IMAGES = [
-  '/images/about/about_img_8.jpg',
   '/images/about/about_img.jpeg',
+  '/images/about/about_img_8.jpg',
   '/images/about/about_img_11.jpg',
   '/images/about/about_img_10.jpg',
   '/images/about/about_img_9.jpg',

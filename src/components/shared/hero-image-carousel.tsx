@@ -1,126 +1,39 @@
 'use client';
 
-import * as React from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
-import { Award, MapPin, Heart } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface HeroImageCarouselProps {
-  images: string[];
-  showBadges?: boolean;
-  className?: string;
+  images: readonly string[];
+  className: string;
   priority?: boolean;
+  fullBleed?: boolean;
+  firstPhotoAlt?: string;
 }
 
-export function HeroImageCarousel({ 
-  images, 
-  showBadges = true, 
-  className = "relative w-full h-[400px] lg:h-[600px] rounded-2xl overflow-hidden shadow-2xl",
-  priority = false,
-}: HeroImageCarouselProps) {
-  // State for current image index
-  const [currentIndex, setCurrentIndex] = React.useState(0);
+export function HeroImageCarousel({ images, className, priority, fullBleed, firstPhotoAlt }: HeroImageCarouselProps) {
+  const [index, setIndex] = useState(0);
+  if (!images.length) return null;
 
-  // Navigation functions
-  const goToNext = React.useCallback(() => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex === images.length - 1 ? 0 : prevIndex + 1
-    );
-  }, [images.length]);
-
-  // Auto-advance carousel - moved before early return
-  React.useEffect(() => {
-    if (!images || images.length === 0) return;
-    const interval = setInterval(() => {
-      goToNext();
-    }, 5000); // Change image every 5 seconds
-    return () => clearInterval(interval);
-  }, [images, goToNext]);
-
-  // If no images, show a placeholder
-  if (!images || images.length === 0) {
-    return (
-      <div className={className}>
-        <div className="w-full h-full bg-muted flex items-center justify-center">
-          <p className="text-muted-foreground">No images available</p>
-        </div>
-      </div>
-    );
-  }
+  const control = 'grid size-10 place-items-center rounded-md hover:bg-current/10 focus-visible:outline-2';
 
   return (
-    <div className={className}>
-      {/* Current Image */}
-      <div className="relative w-full h-full">
-        <Image
-          src={images[currentIndex]}
-          alt={`Hero image ${currentIndex + 1}`}
-          fill
-          className="object-cover transition-opacity duration-500"
-          priority={priority || currentIndex === 0}
-          sizes="(max-width: 768px) 100vw, 50vw"
-          onError={(e) => {
-            console.error('Image failed to load:', images[currentIndex], e);
-          }}
-        />
-        {/* Overlay for better text readability */}
-        <div className="absolute inset-0 bg-media-overlay/25" />
+    <div className={fullBleed ? 'scene-carousel' : undefined}>
+      <div className={fullBleed ? `${className} scene-frame` : className}>
+        <Image src={images[index]} alt={index === 0 && firstPhotoAlt ? firstPhotoAlt : `Body By Bunch coaching photo ${index + 1}`} fill
+          className={fullBleed && index === 0 ? 'scene-portrait' : 'object-cover'} priority={priority && index === 0} sizes={fullBleed ? '100vw' : '(max-width: 1023px) 100vw, 50vw'} />
       </div>
-
-      {/* Image Indicators */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-2 z-20">
-        {images.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className={`w-2 h-2 rounded-full transition-all duration-200 ${
-              index === currentIndex 
-                ? 'bg-section-strong-foreground' 
-                : 'bg-section-strong-foreground/50 hover:bg-section-strong-foreground/75'
-            }`}
-            aria-label={`Go to image ${index + 1}`}
-          />
-        ))}
-      </div>
-
-      {/* Floating Stats Cards - Only show if showBadges is true */}
-      {showBadges && (
-        <>
-          <div className="hidden lg:block absolute top-4 right-4 bg-surface-raised p-6 rounded-2xl shadow-xl border border-border z-10">
-            <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-background rounded-xl flex items-center justify-center border border-border">
-                <Award className="h-6 w-6 text-foreground" />
-              </div>
-              <div>
-                <p className="text-2xl font-bold text-foreground">500+</p>
-                <p className="text-sm text-muted-foreground">Clients Transformed</p>
-              </div>
-            </div>
+      {images.length > 1 && (
+        <div className={fullBleed
+          ? 'scene-controls'
+          : 'mt-2 flex items-center justify-between border-b border-border pb-2 text-sm text-muted-foreground'}>
+          <span aria-live="polite" className="tabular-nums">Photo {index + 1} of {images.length}</span>
+          <div className="flex gap-1">
+            <button type="button" aria-label="Previous photo" className={control} onClick={() => setIndex((index + images.length - 1) % images.length)}><ChevronLeft size={18} /></button>
+            <button type="button" aria-label="Next photo" className={control} onClick={() => setIndex((index + 1) % images.length)}><ChevronRight size={18} /></button>
           </div>
-
-          <div className="hidden lg:block absolute bottom-4 left-4 bg-surface-raised p-6 rounded-2xl shadow-xl border border-border z-10">
-            <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-background rounded-xl flex items-center justify-center border border-border">
-                <MapPin className="h-6 w-6 text-foreground" />
-              </div>
-              <div>
-                <p className="text-xl font-bold text-foreground">San Antonio, TX</p>
-                <p className="text-sm text-muted-foreground">Local & Online</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="hidden lg:block absolute top-1/2 left-4 transform -translate-y-1/2 bg-surface-raised p-4 rounded-2xl shadow-xl border border-border z-10">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-background rounded-lg flex items-center justify-center border border-border">
-                <Heart className="h-4 w-4 text-foreground" />
-              </div>
-              <div>
-                <p className="text-lg font-bold text-foreground">5+ Years</p>
-                <p className="text-xs text-muted-foreground">Experience</p>
-              </div>
-            </div>
-          </div>
-        </>
+        </div>
       )}
     </div>
   );

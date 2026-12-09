@@ -105,7 +105,6 @@ export function FAQSection({
       <div className="container mx-auto px-4">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           <div className="lg:sticky lg:top-28 lg:self-start">
-            <div className={cn(headingStyles.rule, 'mb-5 mx-0')} />
             <p className={headingStyles.eyebrow}>{eyebrow}</p>
             <h2 className="mt-3 text-3xl font-bold leading-tight text-foreground sm:text-4xl">
               {title}

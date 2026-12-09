@@ -1,13 +1,13 @@
 export const sectionStyles = {
-  default: 'py-20 bg-background text-foreground',
-  muted: 'py-20 bg-muted/30 text-foreground',
-  strong: 'py-20 bg-section-strong text-section-strong-foreground',
+  default: 'py-14 sm:py-20 bg-background text-foreground',
+  muted: 'py-14 sm:py-20 bg-muted/30 text-foreground',
+  strong: 'py-14 sm:py-20 bg-section-strong text-section-strong-foreground',
 } as const;
 
 export const headingStyles = {
   eyebrow: 'font-semibold tracking-wide uppercase text-sm text-proof',
-  sectionTitle: 'text-3xl sm:text-4xl font-bold text-foreground',
-  strongSectionTitle: 'text-3xl sm:text-4xl font-bold text-section-strong-foreground',
+  sectionTitle: 'text-3xl sm:text-4xl font-semibold text-foreground',
+  strongSectionTitle: 'text-3xl sm:text-4xl font-semibold text-section-strong-foreground',
   sectionLead: 'text-lg sm:text-xl text-muted-foreground max-w-3xl mx-auto',
   strongSectionLead: 'text-lg sm:text-xl text-section-strong-foreground/75 max-w-3xl mx-auto',
   rule: 'w-16 h-1 bg-proof mx-auto',

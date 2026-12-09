@@ -1,7 +1,7 @@
 {
   "name": "Body By Bunch - Personal Training & Fitness Coaching",
   "short_name": "Body By Bunch",
-  "description": "Transform your life with Lane Bunch, NASM Certified Personal Trainer & Nutrition Coach in San Antonio, TX.",
+  "description": "Transform your life with Lane Bunch, ISSA Certified Personal Trainer & Nutrition Coach in San Antonio, TX.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -10,7 +10,7 @@
   "icons": [
     {
       "src": "/favicon.png",
-      "sizes": "32x32",
+      "sizes": "300x168",
       "type": "image/png"
     },
     {

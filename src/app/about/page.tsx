@@ -39,12 +39,10 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <div className="min-h-screen">
-      <main>
         <AboutHero />
         <AboutStory />
         <AboutCredentials />
         <TrainingGallery />
-      </main>
     </div>
   );
 } 

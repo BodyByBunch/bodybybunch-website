@@ -1,9 +1,9 @@
 export type PricingPeriod = '1year' | '6months' | '3months';
 
-export const PRICING_PERIODS: Array<{ value: PricingPeriod; label: string; helper: string }> = [
-  { value: '1year', label: '1 Year', helper: 'Best monthly rate' },
-  { value: '6months', label: '6 Months', helper: 'Balanced commitment' },
-  { value: '3months', label: '3 Months', helper: 'Fastest start' },
+export const PRICING_PERIODS: Array<{ value: PricingPeriod; label: string; commitment: string; helper: string }> = [
+  { value: '1year', label: '1 Year', commitment: '1-year', helper: 'Best monthly rate' },
+  { value: '6months', label: '6 Months', commitment: '6-month', helper: 'Balanced commitment' },
+  { value: '3months', label: '3 Months', commitment: '3-month', helper: 'Fastest start' },
 ];
 
 export const PRICING_PLANS = [

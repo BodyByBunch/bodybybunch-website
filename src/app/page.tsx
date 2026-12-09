@@ -1,6 +1,6 @@
 import { Separator } from '@/components/ui/separator';
 import {
-  HeroThemeAware,
+  HeroSection,
   WhySection,
   ServicesSection,
   TestimonialsSectionEnhanced,
@@ -11,7 +11,7 @@ import { PricingSection } from '@/components/pricing/pricing-section';
 export default function HomePage() {
   return (
     <div className="min-h-screen">
-      <HeroThemeAware />
+      <HeroSection />
       <WhySection />
       <ServicesSection />
       <Separator />

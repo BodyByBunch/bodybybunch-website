@@ -26,11 +26,11 @@ export function BrandName({ variant = 'modern', className = '', format = 'spaced
   const brandText = format === 'camelCase' ? 'BodyByBunch' : 'Body By Bunch';
 
   return (
-    <h1 
+    <span
       className={`${variants[variant]} ${className}`}
       style={fontStyles[variant]}
     >
       {brandText}
-    </h1>
+    </span>
   );
 } 

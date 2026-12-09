@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Barlow_Condensed, Caveat, Inter } from 'next/font/google';
 import { ThemeProvider } from '@/components/theme-provider';
 
 import '@/styles/globals.css';
@@ -7,15 +7,18 @@ import { MainLayout } from '@/components/layout/main-layout';
 import { StructuredData } from '@/components/seo/structured-data';
 
 
+const handwriting = Caveat({ weight: '500', subsets: ['latin'], variable: '--font-handwriting' });
+
+const display = Barlow_Condensed({ weight: ['600', '700'], subsets: ['latin'], variable: '--font-display' });
+
 const inter = Inter({
-  variable: '--font-sans',
+  variable: '--font-body',
   subsets: ['latin'],
 });
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
 }
 
 export const metadata: Metadata = {
@@ -24,7 +27,7 @@ export const metadata: Metadata = {
     template: '%s | Body By Bunch'
   },
   description:
-    'Transform your life with Lane Bunch, NASM Certified Personal Trainer & Nutrition Coach. Personalized fitness programs, nutrition coaching, and accountability in San Antonio, TX.',
+    'Transform your life with Lane Bunch, ISSA Certified Personal Trainer & Nutrition Coach. Personalized fitness programs, nutrition coaching, and accountability in San Antonio, TX.',
   keywords: [
     'personal trainer',
     'fitness coach', 
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
     'weight loss',
     'muscle building',
     'San Antonio TX',
-    'NASM certified',
+    'ISSA certified',
     'transformation coach',
     'body transformation',
     'fitness training',
@@ -59,7 +62,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: '32x32' },
-      { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon.png', sizes: '300x168', type: 'image/png' },
     ],
     apple: [
       { url: '/apple-touch-icon.png', sizes: '180x180' },
@@ -72,7 +75,7 @@ export const metadata: Metadata = {
     url: 'https://bodybybunch.com',
     siteName: 'Body By Bunch',
     title: 'Body By Bunch - Personal Training & Fitness Coaching',
-    description: 'Transform your life with Lane Bunch, NASM Certified Personal Trainer & Nutrition Coach. Personalized fitness programs, nutrition coaching, and accountability in San Antonio, TX.',
+    description: 'Transform your life with Lane Bunch, ISSA Certified Personal Trainer & Nutrition Coach. Personalized fitness programs, nutrition coaching, and accountability in San Antonio, TX.',
     images: [
       {
         url: '/og-image.jpg',
@@ -85,14 +88,9 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Body By Bunch - Personal Training & Fitness Coaching',
-    description: 'Transform your life with Lane Bunch, NASM Certified Personal Trainer & Nutrition Coach.',
+    description: 'Transform your life with Lane Bunch, ISSA Certified Personal Trainer & Nutrition Coach.',
     images: ['/og-image.jpg'],
     creator: '@bodybybunch',
-  },
-  verification: {
-    google: 'your-google-verification-code',
-    // yandex: 'your-yandex-verification-code',
-    // yahoo: 'your-yahoo-verification-code',
   },
   category: 'Health & Fitness',
 };
@@ -103,7 +101,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <StructuredData />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className={`${inter.variable} ${display.variable} ${handwriting.variable} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

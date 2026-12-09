@@ -1,5 +1,4 @@
 export { HeroSection } from './hero-section';
-export { HeroThemeAware } from './hero-theme-aware';
 export { WhySection } from './why-section';
 export { ServicesSection } from './services-section';
 export { TestimonialsSection } from './testimonials-section';

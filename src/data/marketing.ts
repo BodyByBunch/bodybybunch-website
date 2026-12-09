@@ -31,7 +31,7 @@ export const SERVICES = [
   },
   {
     title: 'Weekly Check-ins',
-    outcome: 'Measured progress',
+    outcome: 'Monday check-in',
     image: '/images/services/services_img_4.jpeg',
     alt: 'Weekly Check-ins',
     shadowClassName: 'hover:shadow-proof/20',
@@ -69,7 +69,7 @@ export const WHY_POINTS = [
   {
     title: 'Certified Expertise You Can Trust',
     image: '/images/why/why_img_4.jpeg',
-    alt: 'NASM certified trainer expertise',
+    alt: 'ISSA certified trainer expertise',
     align: 'right',
     description:
       "With ISSA certification in personal training and PN1 nutritionist credentials, you're getting evidence-based guidance from someone who understands the science behind fitness and nutrition. Your success is built on proven methods, not trendy fads.",

@@ -1,86 +1,42 @@
-'use client';
-
+import Link from 'next/link';
 import { HeroImageCarousel } from '@/components/shared/hero-image-carousel';
-import { Button } from '@/components/ui/button';
 import { ContactButton } from '@/components/ui/contact-button';
 import { ABOUT_HERO_IMAGES, SITE_CTA_LABELS } from '@/data/site';
-import { ctaStyles, sectionStyles } from '@/lib/design';
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
 
 export function AboutHero() {
   return (
-    <section className={sectionStyles.default}>
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="flex flex-col lg:grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            
-            {/* Image Carousel - Order 1 on mobile (top), Order 2 on desktop (right) */}
-            <div className="relative order-1 lg:order-2 w-full overflow-hidden">
-              <HeroImageCarousel 
-                images={[...ABOUT_HERO_IMAGES]}
-                showBadges={false}
-                priority
-                className="relative w-full h-[500px] lg:h-[650px] rounded-2xl overflow-hidden shadow-2xl"
-              />
-              {/* Credentials badge */}
-              <div className="absolute bottom-4 left-4 bg-action text-action-foreground px-6 py-3 rounded-lg shadow-lg">
-                <div className="text-sm font-semibold">ISSA Certified</div>
-                <div className="text-xs opacity-90">Personal Trainer & PN1 Nutritionist</div>
-                <div className="text-xs opacity-90 mt-1">Weight Loss Specialist</div>
-              </div>
-            </div>
-
-            {/* Content - Order 2 on mobile (below image), Order 1 on desktop (left) */}
-            <div className="space-y-6 order-2 lg:order-1 text-center lg:text-left">
-              <div className="space-y-4">
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground leading-tight">
-                  Meet Lane Bunch
-                </h1>
-                <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  My passion revolves around people. I strive every day to help others become the best version of themselves. 
-                  Fitness and nutrition aren&apos;t just a hobby for me. <strong className="text-action">It is me. It&apos;s who I am.</strong>
-                </p>
-              </div>
-
-              <div className="space-y-4">
-                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  Hey there! My name is Lane Bunch and I am the founder and owner of BodybyBunch. BodybyBunch is a personal 
-                  training fitness company that offers in-person and online coaching. I train in-person clients at my 
-                  private gym in San Antonio, Tx, and I train online clients nationwide.
-                </p>
-                
-                <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  I am a &quot;forever student,&quot; constantly learning and growing in the fitness/nutrition world to be the best 
-                  trainer and coach for my clients. As long as you are communicating with me and being consistent and 
-                  compliant to the program we design to the best of your ability, the results will follow.
-                </p>
-              </div>
-
-              {/* CTA Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
-                <ContactButton
-                  size="lg"
-                  className={ctaStyles.primary}
-                >
-                  {SITE_CTA_LABELS.consultation}
-                </ContactButton>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className={ctaStyles.outline}
-                  asChild
-                >
-                  <Link href="/#pricing">
-                    View Programs
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-              </div>
-            </div>
+    <section className="relative isolate overflow-hidden">
+      <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 w-[39%] bg-cyan-300/30 [clip-path:polygon(65%_0,100%_0,100%_100%,0_100%)] dark:bg-cyan-400/15" />
+      <div className="mx-auto grid max-w-7xl gap-9 px-6 py-12 sm:px-10 lg:grid-cols-[1.05fr_1fr] lg:gap-x-12 lg:py-20">
+        <div className="self-end">
+          <h1 className="text-[clamp(4.25rem,8.7vw,8.4rem)] font-bold leading-[.86] tracking-[-.045em]">
+            Meet<br />Lane Bunch
+          </h1>
+          <p className="mt-7 max-w-md text-lg leading-7 text-muted-foreground">
+            I founded Body By Bunch to coach people in my private gym in San Antonio and online across the country.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-5">
+            <ContactButton className="min-h-11 px-5">{SITE_CTA_LABELS.consultation}</ContactButton>
+            <Link href="/#pricing" className="text-sm font-medium underline underline-offset-4">View programs</Link>
           </div>
+        </div>
+        <figure className="relative mx-auto w-[88%] self-center lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <HeroImageCarousel images={ABOUT_HERO_IMAGES} priority firstPhotoAlt="Lane Bunch in the gym"
+            className="relative aspect-[3/4] -rotate-2 bg-muted shadow-[8px_8px_0_#28cde7] [&_img]:object-[50%_35%]" />
+          <figcaption className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            ISSA certified personal trainer · PN1 nutritionist · Weight loss specialist
+          </figcaption>
+        </figure>
+        <div className="max-w-md self-start lg:ml-8">
+          <blockquote className="border-l-4 border-cyan-400 pl-5 font-serif text-2xl italic leading-tight sm:text-3xl">
+            “Fitness and nutrition aren’t just a hobby for me. It is me. It’s who I am.”
+          </blockquote>
+          <p className="mt-5 text-base leading-7 text-muted-foreground">
+            I’m a forever student. I keep learning about training and nutrition so I can help each person I coach.
+            We design your program together and stay in touch as you work through it.
+          </p>
         </div>
       </div>
     </section>
   );
-} 
+}

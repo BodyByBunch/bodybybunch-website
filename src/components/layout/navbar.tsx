@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { HeaderLogo } from "@/components/ui/logo"
-import { BrandName } from "@/components/ui/brand-name"
+
 import { Button } from "@/components/ui/button"
 import { ContactButton, SocialIcons } from "@/components/ui"
 import { ModeToggle } from "@/components/mode-toggle";
@@ -18,7 +18,10 @@ export function Navbar() {
   const activeSection = useActiveSection();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const router = useRouter();
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, "") || "/";
+  const isCurrent = (href: string) => href === "#pricing"
+    ? pathname === "/plans" || (pathname === "/" && activeSection === "pricing")
+    : href === pathname && !(href === "/" && activeSection === "pricing");
 
   // Prevent body scroll when mobile menu is open
   useEffect(() => {
@@ -52,28 +55,21 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
-      <div className="w-full max-w-none flex h-14 md:h-16 items-center px-4 md:px-6">
+    <header className="sticky top-0 z-50 w-full bg-background border-b border-border">
+      <div className="mx-auto flex h-16 max-w-[1600px] items-center px-5 md:h-[72px] md:px-10">
         {/* Logo */}
-        <div className="flex items-center space-x-3 md:ml-8">
+        <div className="flex items-center space-x-2">
           <HeaderLogo />
-          <BrandName variant="sporty" format="camelCase" className="hidden sm:block" />
+          <Link href="/" className="brand-wordmark">Body By Bunch</Link>
         </div>
 
         {/* Navigation - Centered */}
-        <nav className="hidden md:flex flex-1 items-center justify-center space-x-6">
+        <nav className="hidden lg:flex flex-1 items-center justify-center space-x-6">
           {SITE_NAV_ITEMS.map((item) => {
             const isHashLink = item.href.startsWith('#');
             
             // Determine if this nav item should be highlighted
-            let isActive = false;
-            if (isHashLink) {
-              // For hash links, check if the section is active
-              isActive = activeSection === item.href.slice(1);
-            } else {
-              // For page links, check if the current pathname matches
-              isActive = pathname === item.href;
-            }
+            const isActive = isCurrent(item.href);
             
             return (
               <Button
@@ -81,10 +77,10 @@ export function Navbar() {
                 variant="ghost"
                 size="sm"
                 asChild
-                className={`hover:!bg-action/10 hover:!text-action focus:!bg-action/10 focus:!text-action ${isActive ? "bg-action/10 text-action" : ""}`}
+                className={`rounded-none px-1 text-sm hover:!bg-transparent hover:!text-action ${isActive ? "text-action underline underline-offset-8" : ""}`}
               >
                 <Link 
-                  href={item.href} 
+                  href={item.href} aria-current={isActive ? "page" : undefined}
                   onClick={isHashLink ? (e) => handleNavClick(item.href, e) : undefined}
                 >
                   {item.label}
@@ -95,8 +91,7 @@ export function Navbar() {
         </nav>
 
         {/* Right side items - moved to far right */}
-        <div className="hidden md:flex items-center space-x-4 ml-auto">
-          <SocialIcons className="flex space-x-3" iconClassName="h-4 w-4" />
+        <div className="hidden lg:flex items-center space-x-4 ml-auto">
           <ModeToggle />
           <ContactButton
             variant="default"
@@ -108,12 +103,14 @@ export function Navbar() {
         </div>
 
         {/* Mobile Menu Button - moved to far right */}
-        <div className="flex items-center gap-2 md:hidden ml-auto">
+        <div className="flex items-center gap-2 lg:hidden ml-auto">
           <ModeToggle />
           <Button 
             variant="ghost" 
             size="icon"
             className="hover:bg-action/10 hover:text-action hover:border-action/30"
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           >
             {mobileMenuOpen ? (
@@ -127,19 +124,14 @@ export function Navbar() {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 md:hidden border-t border-border bg-background/98 backdrop-blur supports-[backdrop-filter]:bg-background/95 shadow-xl">
+        <div className="absolute top-full left-0 right-0 lg:hidden border-t border-border bg-background shadow-sm">
           <div className="px-4 py-5">
-            <div className="rounded-xl border border-border bg-surface-raised shadow-lg overflow-hidden">
+            <div className="rounded-xl border border-border bg-surface-raised overflow-hidden">
               <nav className="flex flex-col divide-y divide-border">
                 {SITE_NAV_ITEMS.map((item) => {
                   const isHashLink = item.href.startsWith('#');
                   
-                  let isActive = false;
-                  if (isHashLink) {
-                    isActive = activeSection === item.href.slice(1);
-                  } else {
-                    isActive = pathname === item.href;
-                  }
+                  const isActive = isCurrent(item.href);
                   
                   return (
                     <Link
