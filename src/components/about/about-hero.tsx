@@ -13,7 +13,7 @@ export function AboutHero() {
             Meet<br />Lane Bunch
           </h1>
           <p className="mt-7 lg:mt-4 max-w-md text-lg leading-7 text-muted-foreground">
-            I founded Body By Bunch to coach people in my private gym in San Antonio and online across the country.
+            I founded BodybyBunch so I could bring the joy and love for fitness and health back into society.
           </p>
           <div className="mt-6 lg:mt-4 flex flex-wrap items-center gap-5">
             <ContactButton className="min-h-11 px-5">{SITE_CTA_LABELS.consultation}</ContactButton>
@@ -29,7 +29,7 @@ export function AboutHero() {
         </figure>
         <div className="max-w-md self-start lg:w-full lg:justify-self-end">
           <blockquote className="border-l-4 border-cyan-400 pl-5 font-serif text-2xl italic leading-tight sm:text-3xl lg:text-[clamp(1.5rem,3.5svh,1.875rem)]">
-            “I founded BodybyBunch so I could bring the joy and love for fitness and health back into society.”
+            “Fitness and nutrition aren’t just a hobby for me. It is me. It’s who I am.”
           </blockquote>
           <p className="mt-5 lg:mt-3 text-base leading-7 text-muted-foreground">
             I’m a forever student. I keep learning about training and nutrition so I can help each person I coach.
