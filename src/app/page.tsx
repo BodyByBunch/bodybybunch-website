@@ -22,7 +22,7 @@ export default function HomePage() {
       <section id="merch" className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 sm:px-10 md:grid-cols-[1.4fr_1fr]">
         <div className="grid grid-cols-2 items-center gap-3 sm:gap-5">
           <Image src="/images/merch/hoodie.jpg" width={400} height={600} alt="White Body By Bunch hoodie reflected in the gym mirror" className="photo-arch h-auto w-full" />
-          <Image src="/images/merch/shirts.jpg" width={400} height={600} alt="Three people wearing Body By Bunch shirts in the gym" className="photo-sweep mt-8 h-auto w-full" />
+          <Image src="/images/merch/group-shirts.jpg" width={400} height={600} alt="Three people wearing Body By Bunch shirts in the gym" className="photo-sweep mt-8 h-auto w-full" />
         </div>
         <div>
           <h2 className="text-5xl font-semibold tracking-tight sm:text-6xl">Body By Bunch merch</h2>

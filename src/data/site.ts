@@ -50,7 +50,7 @@ export const FOOTER_LINK_GROUPS = [
 ] as const;
 
 export const HERO_IMAGES = [
-  '/images/hero/sliderbg-bodybybunch.png',
+  '/images/merch/group-shirts.jpg',
   '/images/training/IMG_0483.jpeg',
   '/images/training/IMG_0477.jpeg',
   '/images/training/IMG_0570.jpeg',
@@ -63,7 +63,7 @@ export const HERO_IMAGES = [
 ] as const;
 
 export const ABOUT_HERO_IMAGES = [
-  '/images/about/about_img.jpeg',
+  '/images/racing/running-medal.jpg',
   '/images/about/about_img_8.jpg',
   '/images/about/about_img_11.jpg',
   '/images/about/about_img_10.jpg',

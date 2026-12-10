@@ -9,7 +9,7 @@ export function HeroSection() {
       <div className="training-stage">
         <div className="training-stage-photo">
           <HeroImageCarousel images={HERO_IMAGES} fullBleed priority className="relative h-full overflow-hidden"
-            firstPhotoAlt="Lane Bunch smiling during a conversation with a client" />
+            firstPhotoAlt="Three men in the gym wearing blue, black, and white Body By Bunch shirts" />
         </div>
         <div className="training-intro-copy">
           <h1><span className="training-invitation">Train with</span>Lane <em>Bunch</em></h1>

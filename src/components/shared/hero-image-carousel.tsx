@@ -20,9 +20,10 @@ export function HeroImageCarousel({ images, className, priority, fullBleed, firs
 
   return (
     <div className={fullBleed ? 'scene-carousel' : undefined}>
-      <div className={fullBleed ? `${className} scene-frame` : className}>
+      <div className={fullBleed ? `${className} scene-frame` : className}
+        data-group-photo={fullBleed && index === 0 || undefined}>
         <Image src={images[index]} alt={index === 0 && firstPhotoAlt ? firstPhotoAlt : `Body By Bunch coaching photo ${index + 1}`} fill
-          className={fullBleed && index === 0 ? 'scene-portrait' : 'object-cover'} priority={priority && index === 0} sizes={fullBleed ? '100vw' : '(max-width: 1023px) 100vw, 50vw'} />
+          className="object-cover" priority={priority && index === 0} sizes={fullBleed ? '100vw' : '(max-width: 1023px) 100vw, 50vw'} />
       </div>
       {images.length > 1 && (
         <div className={fullBleed

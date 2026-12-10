@@ -221,8 +221,21 @@
 .training-stage-photo { position: absolute; inset: 0; z-index: -1; }
 .scene-carousel, .scene-frame { height: 100%; }
 .scene-frame { margin-left: 18%; }
+@media (min-width: 768px) {
+  .scene-frame[data-group-photo] {
+    width: min(53%, calc(100% - 436px), 840px);
+    height: auto;
+    aspect-ratio: 6 / 5;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: auto;
+  }
+  .scene-frame[data-group-photo]::after {
+    background: linear-gradient(to right, #050706, transparent 8%);
+  }
+}
 .scene-frame img { object-fit: cover; object-position: center 38%; }
-.scene-frame .scene-portrait { object-position: center 36%; filter: brightness(1.48); }
+.scene-frame[data-group-photo] img { object-position: center 35%; }
 .scene-frame::after {
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(90deg,#050706 0%, rgb(5 7 6 / .92) 10%, transparent 46%);
@@ -263,8 +276,11 @@
   .training-intro-lead { font-size: 1rem; max-width: 34ch; margin-top: 18px; }
   .training-actions { margin-top: 18px; }
   .scene-frame { position: absolute; inset: 46% 0 0; height: auto; margin: 0; }
-  .scene-frame .scene-portrait { object-position: 75% 35%; transform: scale(1.38); transform-origin: 82% 50%; }
   .scene-frame::after { background: linear-gradient(180deg,#050706, transparent 34%); }
+  .training-stage:has([data-group-photo]) { --group-photo-height: min(83.333vw, 400px); }
+  .training-stage:has([data-group-photo]) .training-intro-copy { padding-bottom: var(--group-photo-height); }
+  .scene-frame[data-group-photo] { top: auto; height: var(--group-photo-height); max-width: 480px; margin-inline: auto; }
+  .scene-frame[data-group-photo]::after { background: linear-gradient(180deg, #050706, transparent 8%); }
   .scene-controls { bottom: 12px; left: 16px; right: auto; padding-left: 12px; gap: 8px; }
   .training-intro-facts { padding: 20px; gap: 24px; }
   .training-intro-facts dd { font-size: .8125rem; }
