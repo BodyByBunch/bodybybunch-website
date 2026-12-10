@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { ContactButton } from '@/components/ui/contact-button';
 
 const events = [
-  ['Marathon', 'The challenge is holding a pace for 26.2 miles. Long runs, easy miles, and recovery each have a place in the training week.'],
+  ['5K, 10K, half marathon, and marathon', 'We’ll build your week around your race distance, with easy runs, time at your goal pace, and longer runs as you build endurance.'],
   ['Spartan', 'You might come off a hill and go straight into a carry or a climb. Trail running, grip strength, and time on obstacles prepare you for that switch.'],
   ['HYROX', 'Each of the eight 1 km runs leads into a workout station. Part of the challenge is finding your running rhythm again after a sled push or a set of burpee broad jumps.'],
 ] as const;
@@ -35,7 +35,7 @@ export function RaceTraining() {
           <h2 id="race-training-title" className="text-5xl font-semibold leading-none tracking-tight sm:text-7xl">Race training</h2>
           <p className="mt-5 max-w-md text-xl leading-8">
             I’ve run marathons, raced Spartan obstacle courses, and competed in HYROX.
-            If you’re getting ready for one of those races, I can coach you through the training.
+            Whether you’re lining up for your first 5K or taking on a longer race, I can help you prepare.
           </p>
           <p className="mt-4 max-w-md leading-7">Tell me which race you have in mind, when it is, and what your training looks like right now.</p>
           <ContactButton className="mt-6 min-h-11 rounded-full bg-cyan-200 px-6 text-slate-950 hover:bg-cyan-100">Talk to Lane about your race</ContactButton>

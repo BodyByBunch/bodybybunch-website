@@ -107,7 +107,7 @@ export function PricingSection({ standalone = false }: { standalone?: boolean })
             <div>
               <h3 className="text-3xl font-semibold tracking-tight">Race preparation</h3>
               <p className="mt-2 max-w-xl leading-7 text-muted-foreground">
-                Training for a marathon, Spartan race, or HYROX? Work with Lane to prepare for your event.
+                Training for a 5K, 10K, half marathon, marathon, Spartan race, or HYROX? Work with Lane to prepare for your event.
               </p>
               <Link href="/about/#race-training" className="mt-2 inline-block underline underline-offset-4">Explore race training</Link>
             </div>

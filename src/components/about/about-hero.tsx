@@ -29,7 +29,7 @@ export function AboutHero() {
         </figure>
         <div className="max-w-md self-start lg:w-full lg:justify-self-end">
           <blockquote className="border-l-4 border-cyan-400 pl-5 font-serif text-2xl italic leading-tight sm:text-3xl lg:text-[clamp(1.5rem,3.5svh,1.875rem)]">
-            “Fitness and nutrition aren’t just a hobby for me. It is me. It’s who I am.”
+            “I founded BodybyBunch so I could bring the joy and love for fitness and health back into society.”
           </blockquote>
           <p className="mt-5 lg:mt-3 text-base leading-7 text-muted-foreground">
             I’m a forever student. I keep learning about training and nutrition so I can help each person I coach.
